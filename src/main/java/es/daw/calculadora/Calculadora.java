@@ -3,8 +3,11 @@ package es.daw.calculadora;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+// Calculadora por consola
 public class Calculadora {
+    
     private static final int DEFAULT_VALUE = 0;
+
     private static final int OPCION_SUMAR = 1;
     private static final int OPCION_RESTAR = 2;
     private static final int OPCION_MULTIPLICAR = 3;
@@ -31,6 +34,7 @@ public class Calculadora {
                 "Seno (grados)", "Coseno (grados)", "Celsius a Fahrenheit", "Fahrenheit a Celsius",
                 "Kilometros a millas", "Millas a kilometros", "Kilogramos a libras", "Libras a kilogramos", "Salir" };
 
+        // Repite el menú hasta elegir salir
         do {
 
             System.out.println();
@@ -47,6 +51,7 @@ public class Calculadora {
                 opcion = teclado.nextInt();
 
                 switch (opcion) {
+                    // Pide dos números
                     case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA -> {
                         System.out.print("Escribe el primer numero: ");
                         primero = teclado.nextDouble();
@@ -55,6 +60,7 @@ public class Calculadora {
                         resultado = calcular(opcion, primero, segundo);
                         System.out.println("El resultado final es: " + resultado);
                     }
+                    // Pide un solo número
                     case OPCION_RAIZ, OPCION_SENO, OPCION_COSENO,
                             OPCION_CELSIUS_A_FAHRENHEIT, OPCION_FAHRENHEIT_A_CELSIUS,
                             OPCION_KM_A_MILLAS, OPCION_MILLAS_A_KM,
@@ -94,17 +100,18 @@ public class Calculadora {
                     case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
                     default -> System.out.println("Opcion no valida. Prueba otra vez.");
                 }
+            // Evita que falle el programa si se introduce texto en vez de un número
             } catch (InputMismatchException e) {
-                // El usuario escribio letras u otro texto en vez de un numero
                 System.out.println("Error: debes escribir un numero valido (usa coma o punto segun tu configuracion).");
-                teclado.nextLine(); // limpiar el buffer para no entrar en bucle infinito
-                opcion = DEFAULT_VALUE; // evitar salir del bucle por error
+                teclado.nextLine();
+                opcion = DEFAULT_VALUE;
             }
         } while (opcion != OPCION_SALIR);
 
         teclado.close();
     }
 
+    // Calcula el resultado según la opción
     public static double calcular(int opcion, double primero, double segundo) {
         double resultado = DEFAULT_VALUE;
 
@@ -115,6 +122,7 @@ public class Calculadora {
         } else if (opcion == OPCION_MULTIPLICAR) {
             resultado = primero * segundo;
         } else if (opcion == OPCION_DIVIDIR) {
+            // Evita división entre cero
             if (segundo == 0) {
                 resultado = DEFAULT_VALUE;
             } else {
@@ -123,6 +131,7 @@ public class Calculadora {
         } else if (opcion == OPCION_POTENCIA) {
             resultado = Math.pow(primero, segundo);
         } else if (opcion == OPCION_RAIZ) {
+            // Pasa números negativos a positivo para poder calcular la raíz
             if (primero < 0) {
                 resultado = Math.sqrt(primero * -1);
             } else {
