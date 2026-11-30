@@ -3,7 +3,9 @@ package es.daw.calculadora;
 import java.util.Scanner;
 
 public class Calculadora {
+
     private static final int DEFAULT_VALUE = 0;
+
     private static final int OPCION_SUMAR = 1;
     private static final int OPCION_RESTAR = 2;
     private static final int OPCION_MULTIPLICAR = 3;
@@ -90,7 +92,7 @@ public class Calculadora {
                     }
                 }
                 case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
-                default -> System.out.println("Opcion no valida. Prueba otra vez.");
+                default -> System.out.println("Opcion no válida. Prueba otra vez.");
             }
         } while (opcion != OPCION_SALIR);
 
@@ -109,6 +111,7 @@ public class Calculadora {
         } else if (opcion == OPCION_DIVIDIR) {
             if (segundo == 0) {
                 resultado = DEFAULT_VALUE;
+                System.out.println("No es posible dividir entre 0.");
             } else {
                 resultado = primero / segundo;
             }
@@ -125,7 +128,7 @@ public class Calculadora {
         } else if (opcion == OPCION_COSENO) {
             resultado = Math.cos(primero * 3.14 / 180);
         } else if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
-            resultado = primero - 32 / 1.8;
+            resultado = (primero - 32) / 1.8;
         } else if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
             resultado = primero * 1.8 + 32;
         } else if (opcion == OPCION_MILLAS_A_KM) {
