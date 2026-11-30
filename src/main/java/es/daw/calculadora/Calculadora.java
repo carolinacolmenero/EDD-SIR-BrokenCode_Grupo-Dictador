@@ -1,11 +1,10 @@
 package es.daw.calculadora;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Calculadora {
-
     private static final int DEFAULT_VALUE = 0;
-
     private static final int OPCION_SUMAR = 1;
     private static final int OPCION_RESTAR = 2;
     private static final int OPCION_MULTIPLICAR = 3;
@@ -43,56 +42,63 @@ public class Calculadora {
                 System.out.println((i + 1) + ". " + nombreOpcion[i]);
             }
 
-            System.out.print("Elige una opcion: ");
-            opcion = teclado.nextInt();
+            try {
+                System.out.print("Elige una opcion: ");
+                opcion = teclado.nextInt();
 
-            switch (opcion) {
-                case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA -> {
-                    System.out.print("Escribe el primer numero: ");
-                    primero = teclado.nextDouble();
-                    System.out.print("Escribe el segundo numero: ");
-                    segundo = teclado.nextDouble();
-                    resultado = calcular(opcion, primero, segundo);
-                    System.out.println("El resultado final es: " + resultado);
+                switch (opcion) {
+                    case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA -> {
+                        System.out.print("Escribe el primer numero: ");
+                        primero = teclado.nextDouble();
+                        System.out.print("Escribe el segundo numero: ");
+                        segundo = teclado.nextDouble();
+                        resultado = calcular(opcion, primero, segundo);
+                        System.out.println("El resultado final es: " + resultado);
+                    }
+                    case OPCION_RAIZ, OPCION_SENO, OPCION_COSENO,
+                            OPCION_CELSIUS_A_FAHRENHEIT, OPCION_FAHRENHEIT_A_CELSIUS,
+                            OPCION_KM_A_MILLAS, OPCION_MILLAS_A_KM,
+                            OPCION_KG_A_LIBRAS, OPCION_LIBRAS_A_KG -> {
+                        System.out.print("Escribe el valor: ");
+                        primero = teclado.nextDouble();
+                        segundo = DEFAULT_VALUE;
+                        resultado = calcular(opcion, primero, segundo);
+                        if (opcion == OPCION_RAIZ) {
+                            System.out.println("La raiz es: " + resultado);
+                        }
+                        if (opcion == OPCION_SENO) {
+                            System.out.println("El seno de " + primero + " grados es " + resultado);
+                        }
+                        if (opcion == OPCION_COSENO) {
+                            System.out.println("El coseno de " + primero + " grados es " + resultado);
+                        }
+                        if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
+                            System.out.println(primero + " Celsius son " + resultado + " Fahrenheit");
+                        }
+                        if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
+                            System.out.println(primero + " Fahrenheit son " + resultado + " Celsius");
+                        }
+                        if (opcion == OPCION_KM_A_MILLAS) {
+                            System.out.println(primero + " kilometros son " + resultado + " millas");
+                        }
+                        if (opcion == OPCION_MILLAS_A_KM) {
+                            System.out.println(primero + " millas son " + resultado + " kilometros");
+                        }
+                        if (opcion == OPCION_KG_A_LIBRAS) {
+                            System.out.println(primero + " kilogramos son " + resultado + " libras");
+                        }
+                        if (opcion == OPCION_LIBRAS_A_KG) {
+                            System.out.println(primero + " libras son " + resultado + " kilogramos");
+                        }
+                    }
+                    case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
+                    default -> System.out.println("Opcion no valida. Prueba otra vez.");
                 }
-                case OPCION_RAIZ, OPCION_SENO, OPCION_COSENO,
-                        OPCION_CELSIUS_A_FAHRENHEIT, OPCION_FAHRENHEIT_A_CELSIUS,
-                        OPCION_KM_A_MILLAS, OPCION_MILLAS_A_KM,
-                        OPCION_KG_A_LIBRAS, OPCION_LIBRAS_A_KG -> {
-                    System.out.print("Escribe el valor: ");
-                    primero = teclado.nextDouble();
-                    segundo = DEFAULT_VALUE;
-                    resultado = calcular(opcion, primero, segundo);
-                    if (opcion == OPCION_RAIZ) {
-                        System.out.println("La raiz es: " + resultado);
-                    }
-                    if (opcion == OPCION_SENO) {
-                        System.out.println("El seno de " + primero + " grados es " + resultado);
-                    }
-                    if (opcion == OPCION_COSENO) {
-                        System.out.println("El coseno de " + primero + " grados es " + resultado);
-                    }
-                    if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
-                        System.out.println(primero + " Celsius son " + resultado + " Fahrenheit");
-                    }
-                    if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
-                        System.out.println(primero + " Fahrenheit son " + resultado + " Celsius");
-                    }
-                    if (opcion == OPCION_KM_A_MILLAS) {
-                        System.out.println(primero + " kilometros son " + resultado + " millas");
-                    }
-                    if (opcion == OPCION_MILLAS_A_KM) {
-                        System.out.println(primero + " millas son " + resultado + " kilometros");
-                    }
-                    if (opcion == OPCION_KG_A_LIBRAS) {
-                        System.out.println(primero + " kilogramos son " + resultado + " libras");
-                    }
-                    if (opcion == OPCION_LIBRAS_A_KG) {
-                        System.out.println(primero + " libras son " + resultado + " kilogramos");
-                    }
-                }
-                case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
-                default -> System.out.println("Opcion no válida. Prueba otra vez.");
+            } catch (InputMismatchException e) {
+                // El usuario escribio letras u otro texto en vez de un numero
+                System.out.println("Error: debes escribir un numero valido (usa coma o punto segun tu configuracion).");
+                teclado.nextLine(); // limpiar el buffer para no entrar en bucle infinito
+                opcion = DEFAULT_VALUE; // evitar salir del bucle por error
             }
         } while (opcion != OPCION_SALIR);
 
@@ -111,7 +117,6 @@ public class Calculadora {
         } else if (opcion == OPCION_DIVIDIR) {
             if (segundo == 0) {
                 resultado = DEFAULT_VALUE;
-                System.out.println("No es posible dividir entre 0.");
             } else {
                 resultado = primero / segundo;
             }
@@ -128,7 +133,7 @@ public class Calculadora {
         } else if (opcion == OPCION_COSENO) {
             resultado = Math.cos(primero * 3.14 / 180);
         } else if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
-            resultado = (primero - 32) / 1.8;
+            resultado = primero - 32 / 1.8;
         } else if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
             resultado = primero * 1.8 + 32;
         } else if (opcion == OPCION_MILLAS_A_KM) {
