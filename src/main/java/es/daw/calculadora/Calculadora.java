@@ -31,9 +31,6 @@ public class Calculadora {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int opcion = DEFAULT_VALUE;
-        double primero = DEFAULT_VALUE;
-        double segundo = DEFAULT_VALUE;
-        double resultado = DEFAULT_VALUE;
 
         // Repite el menú hasta elegir salir
         do {
@@ -45,22 +42,14 @@ public class Calculadora {
 
                 switch (opcion) {
                     // Pide dos números
-                    case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA -> {
-                        primero = leerNumero(teclado, "Escribe el primer numero: ");
-                        segundo = leerNumero(teclado, "Escribe el segundo numero: ");
-                        resultado = calcular(opcion, primero, segundo);
-                        System.out.println("El resultado final es: " + resultado);
-                    }
+                    case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA ->
+                        System.out.println(operarConDosNumeros(opcion, teclado));
                     // Pide un solo número
                     case OPCION_RAIZ, OPCION_SENO, OPCION_COSENO,
                             OPCION_CELSIUS_A_FAHRENHEIT, OPCION_FAHRENHEIT_A_CELSIUS,
                             OPCION_KM_A_MILLAS, OPCION_MILLAS_A_KM,
-                            OPCION_KG_A_LIBRAS, OPCION_LIBRAS_A_KG -> {
-                        primero = leerNumero(teclado, "Escribe el valor: ");
-                        segundo = DEFAULT_VALUE;
-                        resultado = calcular(opcion, primero, segundo);
-                        System.out.println(mensajeResultado(opcion, primero, resultado));
-                    }
+                            OPCION_KG_A_LIBRAS, OPCION_LIBRAS_A_KG ->
+                        System.out.println(operarConUnNumero(opcion, teclado));
                     case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
                     default -> System.out.println("Opcion no valida. Prueba otra vez.");
                 }
@@ -94,6 +83,21 @@ public class Calculadora {
     public static double leerNumero(Scanner teclado, String mensaje) {
         System.out.print(mensaje);
         return teclado.nextDouble();
+    }
+
+    // Pide dos números, hace la operación y devuelve el mensaje con el resultado
+    public static String operarConDosNumeros(int opcion, Scanner teclado) {
+        double primero = leerNumero(teclado, "Escribe el primer numero: ");
+        double segundo = leerNumero(teclado, "Escribe el segundo numero: ");
+        double resultado = calcular(opcion, primero, segundo);
+        return "El resultado final es: " + resultado;
+    }
+
+    // Pide un número, hace la operación y devuelve el mensaje con el resultado
+    public static String operarConUnNumero(int opcion, Scanner teclado) {
+        double primero = leerNumero(teclado, "Escribe el valor: ");
+        double resultado = calcular(opcion, primero, DEFAULT_VALUE);
+        return mensajeResultado(opcion, primero, resultado);
     }
 
     // Construye el mensaje del resultado para las operaciones de un solo número
