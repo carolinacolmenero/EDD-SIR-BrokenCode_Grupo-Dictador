@@ -69,4 +69,11 @@ public class CalculadoraTest {
         assertEquals(0.0, Calculadora.calcular(7, 0.0, 0.0), DELTA);
         assertEquals(Math.sin(1.0), Calculadora.calcular(7, 1.0, 0.0), DELTA);
     }
+
+    // 8. Coseno
+    @Test
+    void testCoseno() {
+        assertEquals(1.0, Calculadora.calcular(8, 0.0, 0.0), DELTA);
+        assertEquals(Math.cos(60.0 * 3.14 / 180.0), Calculadora.calcular(8, 60.0, 0.0), DELTA);
+    }
 }
