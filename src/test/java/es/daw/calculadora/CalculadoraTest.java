@@ -63,44 +63,52 @@ public class CalculadoraTest {
         assertEquals(3.0, Calculadora.calcular(6, -9.0, 0.0), DELTA);
     }
     
-    // 7. Seno
+    // Seno
     @Test
     void testSeno() {
         assertEquals(0.0, Calculadora.calcular(7, 0.0, 0.0), DELTA);
         assertEquals(Math.sin(1.0), Calculadora.calcular(7, 1.0, 0.0), DELTA);
     }
 
-    // 8. Coseno
+    // oseno
     @Test
     void testCoseno() {
         assertEquals(1.0, Calculadora.calcular(8, 0.0, 0.0), DELTA);
         assertEquals(Math.cos(60.0 * 3.14 / 180.0), Calculadora.calcular(8, 60.0, 0.0), DELTA);
     }
 
-    // 9. Celsius a Fahrenheit
+    // Celsius a Fahrenheit
     @Test
     void testCelsiusAFahrenheit() {
         assertEquals(32.0, Calculadora.calcular(9, 0.0, 0.0), DELTA);
         assertEquals(212.0, Calculadora.calcular(9, 100.0, 0.0), DELTA);
     }
 
-    // 10. Fahrenheit a Celsius
+    // Fahrenheit a Celsius
     @Test
     void testFahrenheitACelsius() {
         assertEquals(32.0 - (32.0 / 1.8), Calculadora.calcular(10, 32.0, 0.0), DELTA);
         assertEquals(68.0 - (32.0 / 1.8), Calculadora.calcular(10, 68.0, 0.0), DELTA);
     }
-            // 11. Kilometros a millas
+
+    // Kilometros a millas
     @Test
     void testKilometrosAMillas() {
         assertEquals(0.0, Calculadora.calcular(11, 0.0, 0.0), DELTA);
         assertEquals(10.0 / 1.60934, Calculadora.calcular(11, 10.0, 0.0), DELTA);
     }
 
-    // 12. Millas a kilometros
+    // Millas a kilometros
     @Test
     void testMillasAKilometros() {
         assertEquals(0.0, Calculadora.calcular(12, 0.0, 0.0), DELTA);
         assertEquals(10.0 * 1.60934, Calculadora.calcular(12, 10.0, 0.0), DELTA);
+    }
+
+    // Libras a kilogramos
+    @Test
+    void testLibrasAKilogramos() {
+        assertEquals(0.0, Calculadora.calcular(14, 0.0, 0.0), DELTA);
+        assertEquals(5.0, Calculadora.calcular(14, 11.0, 0.0), DELTA);
     }
 }
