@@ -69,33 +69,7 @@ public class Calculadora {
                         primero = teclado.nextDouble();
                         segundo = DEFAULT_VALUE;
                         resultado = calcular(opcion, primero, segundo);
-                        if (opcion == OPCION_RAIZ) {
-                            System.out.println("La raiz es: " + resultado);
-                        }
-                        if (opcion == OPCION_SENO) {
-                            System.out.println("El seno de " + primero + " grados es " + resultado);
-                        }
-                        if (opcion == OPCION_COSENO) {
-                            System.out.println("El coseno de " + primero + " grados es " + resultado);
-                        }
-                        if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
-                            System.out.println(primero + " Celsius son " + resultado + " Fahrenheit");
-                        }
-                        if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
-                            System.out.println(primero + " Fahrenheit son " + resultado + " Celsius");
-                        }
-                        if (opcion == OPCION_KM_A_MILLAS) {
-                            System.out.println(primero + " kilometros son " + resultado + " millas");
-                        }
-                        if (opcion == OPCION_MILLAS_A_KM) {
-                            System.out.println(primero + " millas son " + resultado + " kilometros");
-                        }
-                        if (opcion == OPCION_KG_A_LIBRAS) {
-                            System.out.println(primero + " kilogramos son " + resultado + " libras");
-                        }
-                        if (opcion == OPCION_LIBRAS_A_KG) {
-                            System.out.println(primero + " libras son " + resultado + " kilogramos");
-                        }
+                        System.out.println(mensajeResultado(opcion, primero, resultado));
                     }
                     case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
                     default -> System.out.println("Opcion no valida. Prueba otra vez.");
@@ -109,6 +83,22 @@ public class Calculadora {
         } while (opcion != OPCION_SALIR);
 
         teclado.close();
+    }
+
+    // Construye el mensaje del resultado para las operaciones de un solo número
+    public static String mensajeResultado(int opcion, double primero, double resultado) {
+        return switch (opcion) {
+            case OPCION_RAIZ -> "La raiz es: " + resultado;
+            case OPCION_SENO -> "El seno de " + primero + " grados es " + resultado;
+            case OPCION_COSENO -> "El coseno de " + primero + " grados es " + resultado;
+            case OPCION_CELSIUS_A_FAHRENHEIT -> primero + " Celsius son " + resultado + " Fahrenheit";
+            case OPCION_FAHRENHEIT_A_CELSIUS -> primero + " Fahrenheit son " + resultado + " Celsius";
+            case OPCION_KM_A_MILLAS -> primero + " kilometros son " + resultado + " millas";
+            case OPCION_MILLAS_A_KM -> primero + " millas son " + resultado + " kilometros";
+            case OPCION_KG_A_LIBRAS -> primero + " kilogramos son " + resultado + " libras";
+            case OPCION_LIBRAS_A_KG -> primero + " libras son " + resultado + " kilogramos";
+            default -> "";
+        };
     }
 
     // Calcula el resultado según la opción
@@ -138,11 +128,11 @@ public class Calculadora {
                 resultado = Math.sqrt(primero);
             }
         } else if (opcion == OPCION_SENO) {
-            resultado = Math.sin(primero);
+            resultado = Math.sin(Math.toRadians(primero));
         } else if (opcion == OPCION_COSENO) {
-            resultado = Math.cos(primero * 3.14 / 180);
+            resultado = Math.cos(Math.toRadians(primero));
         } else if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
-            resultado = primero - 32 / 1.8;
+            resultado = (primero - 32) / 1.8;
         } else if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
             resultado = primero * 1.8 + 32;
         } else if (opcion == OPCION_MILLAS_A_KM) {
@@ -150,9 +140,9 @@ public class Calculadora {
         } else if (opcion == OPCION_KM_A_MILLAS) {
             resultado = primero / 1.60934;
         } else if (opcion == OPCION_KG_A_LIBRAS) {
-            resultado = primero * 2.2;
+            resultado = primero * 2.20462;
         } else if (opcion == OPCION_LIBRAS_A_KG) {
-            resultado = primero / 2.2;
+            resultado = primero / 2.20462;
         }
 
         return resultado;
