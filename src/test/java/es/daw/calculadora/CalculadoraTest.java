@@ -90,4 +90,17 @@ public class CalculadoraTest {
         assertEquals(32.0 - (32.0 / 1.8), Calculadora.calcular(10, 32.0, 0.0), DELTA);
         assertEquals(68.0 - (32.0 / 1.8), Calculadora.calcular(10, 68.0, 0.0), DELTA);
     }
+            // 11. Kilometros a millas
+    @Test
+    void testKilometrosAMillas() {
+        assertEquals(0.0, Calculadora.calcular(11, 0.0, 0.0), DELTA);
+        assertEquals(10.0 / 1.60934, Calculadora.calcular(11, 10.0, 0.0), DELTA);
+    }
+
+    // 12. Millas a kilometros
+    @Test
+    void testMillasAKilometros() {
+        assertEquals(0.0, Calculadora.calcular(12, 0.0, 0.0), DELTA);
+        assertEquals(10.0 * 1.60934, Calculadora.calcular(12, 10.0, 0.0), DELTA);
+    }
 }
