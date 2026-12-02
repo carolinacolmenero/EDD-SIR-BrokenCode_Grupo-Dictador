@@ -111,4 +111,17 @@ public class CalculadoraTest {
         assertEquals(0.0, Calculadora.calcular(14, 0.0, 0.0), DELTA);
         assertEquals(5.0, Calculadora.calcular(14, 11.0, 0.0), DELTA);
     }
+
+    // Kilogramos a libras
+    @Test
+    void testKilogramosALibras() {
+        assertEquals(0.0, Calculadora.calcular(13, 0.0, 0.0), DELTA);
+        assertEquals(22.0, Calculadora.calcular(13, 10.0, 0.0), DELTA);
+    }
+
+    // Opción que no existe
+    @Test
+    void testOpcionNoValida() {
+        assertEquals(0.0, Calculadora.calcular(99, 5.0, 5.0), DELTA);
+    }
 }
