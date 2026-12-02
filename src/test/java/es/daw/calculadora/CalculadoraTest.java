@@ -23,7 +23,7 @@ public class CalculadoraTest {
         assertEquals(-8.0, Calculadora.calcular(1, -5.0, -3.0), DELTA);
     }
 
-    // 2. Resta
+    // Resta
     @Test
     void testRestar() {
         assertEquals(6.0, Calculadora.calcular(2, 10.0, 4.0), DELTA);
@@ -31,7 +31,7 @@ public class CalculadoraTest {
         assertEquals(2.0, Calculadora.calcular(2, -3.0, -5.0), DELTA);
     }
 
-    // 3. Multiplicación
+    // Multiplicación
     @Test
     void testMultiplicar() {
         assertEquals(15.0, Calculadora.calcular(3, 3.0, 5.0), DELTA);
@@ -39,7 +39,7 @@ public class CalculadoraTest {
         assertEquals(-12.0, Calculadora.calcular(3, -3.0, 4.0), DELTA);
     }
 
-    // 4. Dividisión
+    // Dividisión
     @Test
     void testDividir() {
         assertEquals(5.0, Calculadora.calcular(4, 10.0, 2.0), DELTA);
@@ -47,7 +47,7 @@ public class CalculadoraTest {
         assertEquals(0.0, Calculadora.calcular(4, 10.0, 0.0), DELTA);
     }
 
-    // 5. Potencia
+    // Potencia
     @Test
     void testPotencia() {
         assertEquals(8.0, Calculadora.calcular(5, 2.0, 3.0), DELTA);
@@ -55,13 +55,18 @@ public class CalculadoraTest {
         assertEquals(0.25, Calculadora.calcular(5, 2.0, -2.0), DELTA);
     }
 
-    // 6. Raiz cuadrada
+    // Raiz cuadrada
     @Test
     void testRaizCuadrada() {
         assertEquals(4.0, Calculadora.calcular(6, 16.0, 0.0), DELTA);
         assertEquals(0.0, Calculadora.calcular(6, 0.0, 0.0), DELTA);
-        // En tu código actual, pasa negativos a positivo y calcula la raíz
         assertEquals(3.0, Calculadora.calcular(6, -9.0, 0.0), DELTA);
     }
     
+    // 7. Seno
+    @Test
+    void testSeno() {
+        assertEquals(0.0, Calculadora.calcular(7, 0.0, 0.0), DELTA);
+        assertEquals(Math.sin(1.0), Calculadora.calcular(7, 1.0, 0.0), DELTA);
+    }
 }
