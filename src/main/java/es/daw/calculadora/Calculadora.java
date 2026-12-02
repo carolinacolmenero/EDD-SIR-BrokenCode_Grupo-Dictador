@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 // Calculadora por consola
 public class Calculadora {
-    
+
     private static final int DEFAULT_VALUE = 0;
 
     private static final int OPCION_SUMAR = 1;
@@ -100,7 +100,7 @@ public class Calculadora {
                     case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
                     default -> System.out.println("Opcion no valida. Prueba otra vez.");
                 }
-            // Evita que falle el programa si se introduce texto en vez de un número
+                // Evita que falle el programa si se introduce texto en vez de un número
             } catch (InputMismatchException e) {
                 System.out.println("Error: debes escribir un numero valido (usa coma o punto segun tu configuracion).");
                 teclado.nextLine();
