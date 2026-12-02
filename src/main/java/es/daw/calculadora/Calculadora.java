@@ -24,27 +24,20 @@ public class Calculadora {
     private static final int OPCION_LIBRAS_A_KG = 14;
     private static final int OPCION_SALIR = 15;
 
+    private static final String[] NOMBRE_OPCION = { "Sumar", "Restar", "Multiplicar", "Dividir", "Potencia",
+            "Raiz cuadrada", "Seno (grados)", "Coseno (grados)", "Celsius a Fahrenheit", "Fahrenheit a Celsius",
+            "Kilometros a millas", "Millas a kilometros", "Kilogramos a libras", "Libras a kilogramos", "Salir" };
+
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int opcion = DEFAULT_VALUE;
         double primero = DEFAULT_VALUE;
         double segundo = DEFAULT_VALUE;
         double resultado = DEFAULT_VALUE;
-        String nombreOpcion[] = { "Sumar", "Restar", "Multiplicar", "Dividir", "Potencia", "Raiz cuadrada",
-                "Seno (grados)", "Coseno (grados)", "Celsius a Fahrenheit", "Fahrenheit a Celsius",
-                "Kilometros a millas", "Millas a kilometros", "Kilogramos a libras", "Libras a kilogramos", "Salir" };
 
         // Repite el menú hasta elegir salir
         do {
-
-            System.out.println();
-            System.out.println("======================================");
-            System.out.println("       CALCULADORA SUPER TOTAL");
-            System.out.println("======================================");
-
-            for (int i = 0; i < nombreOpcion.length; i++) {
-                System.out.println((i + 1) + ". " + nombreOpcion[i]);
-            }
+            System.out.print(textoMenu());
 
             try {
                 System.out.print("Elige una opcion: ");
@@ -53,10 +46,8 @@ public class Calculadora {
                 switch (opcion) {
                     // Pide dos números
                     case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA -> {
-                        System.out.print("Escribe el primer numero: ");
-                        primero = teclado.nextDouble();
-                        System.out.print("Escribe el segundo numero: ");
-                        segundo = teclado.nextDouble();
+                        primero = leerNumero(teclado, "Escribe el primer numero: ");
+                        segundo = leerNumero(teclado, "Escribe el segundo numero: ");
                         resultado = calcular(opcion, primero, segundo);
                         System.out.println("El resultado final es: " + resultado);
                     }
@@ -65,8 +56,7 @@ public class Calculadora {
                             OPCION_CELSIUS_A_FAHRENHEIT, OPCION_FAHRENHEIT_A_CELSIUS,
                             OPCION_KM_A_MILLAS, OPCION_MILLAS_A_KM,
                             OPCION_KG_A_LIBRAS, OPCION_LIBRAS_A_KG -> {
-                        System.out.print("Escribe el valor: ");
-                        primero = teclado.nextDouble();
+                        primero = leerNumero(teclado, "Escribe el valor: ");
                         segundo = DEFAULT_VALUE;
                         resultado = calcular(opcion, primero, segundo);
                         System.out.println(mensajeResultado(opcion, primero, resultado));
@@ -83,6 +73,27 @@ public class Calculadora {
         } while (opcion != OPCION_SALIR);
 
         teclado.close();
+    }
+
+    // Devuelve el texto del menú con todas las opciones numeradas
+    public static String textoMenu() {
+        StringBuilder menu = new StringBuilder();
+        menu.append(System.lineSeparator());
+        menu.append("======================================").append(System.lineSeparator());
+        menu.append("       CALCULADORA SUPER TOTAL").append(System.lineSeparator());
+        menu.append("======================================").append(System.lineSeparator());
+
+        for (int i = 0; i < NOMBRE_OPCION.length; i++) {
+            menu.append(i + 1).append(". ").append(NOMBRE_OPCION[i]).append(System.lineSeparator());
+        }
+
+        return menu.toString();
+    }
+
+    // Muestra un mensaje y lee un número por teclado
+    public static double leerNumero(Scanner teclado, String mensaje) {
+        System.out.print(mensaje);
+        return teclado.nextDouble();
     }
 
     // Construye el mensaje del resultado para las operaciones de un solo número
