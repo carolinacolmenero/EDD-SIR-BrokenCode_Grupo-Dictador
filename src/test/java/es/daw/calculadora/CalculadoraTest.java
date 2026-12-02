@@ -54,5 +54,14 @@ public class CalculadoraTest {
         assertEquals(1.0, Calculadora.calcular(5, 9.0, 0.0), DELTA);
         assertEquals(0.25, Calculadora.calcular(5, 2.0, -2.0), DELTA);
     }
+
+    // 6. Raiz cuadrada
+    @Test
+    void testRaizCuadrada() {
+        assertEquals(4.0, Calculadora.calcular(6, 16.0, 0.0), DELTA);
+        assertEquals(0.0, Calculadora.calcular(6, 0.0, 0.0), DELTA);
+        // En tu código actual, pasa negativos a positivo y calcula la raíz
+        assertEquals(3.0, Calculadora.calcular(6, -9.0, 0.0), DELTA);
+    }
     
 }
