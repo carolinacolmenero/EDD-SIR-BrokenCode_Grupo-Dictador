@@ -76,4 +76,18 @@ public class CalculadoraTest {
         assertEquals(1.0, Calculadora.calcular(8, 0.0, 0.0), DELTA);
         assertEquals(Math.cos(60.0 * 3.14 / 180.0), Calculadora.calcular(8, 60.0, 0.0), DELTA);
     }
+
+    // 9. Celsius a Fahrenheit
+    @Test
+    void testCelsiusAFahrenheit() {
+        assertEquals(32.0, Calculadora.calcular(9, 0.0, 0.0), DELTA);
+        assertEquals(212.0, Calculadora.calcular(9, 100.0, 0.0), DELTA);
+    }
+
+    // 10. Fahrenheit a Celsius
+    @Test
+    void testFahrenheitACelsius() {
+        assertEquals(32.0 - (32.0 / 1.8), Calculadora.calcular(10, 32.0, 0.0), DELTA);
+        assertEquals(68.0 - (32.0 / 1.8), Calculadora.calcular(10, 68.0, 0.0), DELTA);
+    }
 }
