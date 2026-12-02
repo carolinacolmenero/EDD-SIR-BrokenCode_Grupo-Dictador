@@ -4,25 +4,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 public class CalculadoraTest {
+
+    private static final double DELTA = 0.0001;
+
   // Suma  
 @Test
     void sumaPositivos() {
-        assertEquals(5.0, Calculadora.calcular(1, 2.0, 3.0), 0.0001);
+        assertEquals(5.0, Calculadora.calcular(1, 2.0, 3.0), DELTA);
     }
 
     @Test
     void sumaConCero() {
-        assertEquals(7.0, Calculadora.calcular(1, 7.0, 0.0), 0.0001);
+        assertEquals(7.0, Calculadora.calcular(1, 7.0, 0.0), DELTA);
     }
 
     @Test
     void sumaNegativos() {
-        assertEquals(-8.0, Calculadora.calcular(1, -5.0, -3.0), 0.0001);
+        assertEquals(-8.0, Calculadora.calcular(1, -5.0, -3.0), DELTA);
     }
 
-}
-
-// 2. Restar
+// 2. Resta
     @Test
     void testRestar() {
         assertEquals(6.0, Calculadora.calcular(2, 10.0, 4.0), DELTA);
@@ -30,3 +31,12 @@ public class CalculadoraTest {
         assertEquals(2.0, Calculadora.calcular(2, -3.0, -5.0), DELTA);
     }
     
+// 3. Multiplicación
+    @Test
+    void testMultiplicar() {
+        assertEquals(15.0, Calculadora.calcular(3, 3.0, 5.0), DELTA);
+        assertEquals(0.0, Calculadora.calcular(3, 8.0, 0.0), DELTA);
+        assertEquals(-12.0, Calculadora.calcular(3, -3.0, 4.0), DELTA);
+    }
+
+}
