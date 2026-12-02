@@ -47,5 +47,12 @@ public class CalculadoraTest {
         assertEquals(0.0, Calculadora.calcular(4, 10.0, 0.0), DELTA);
     }
 
+    // 5. Potencia
+    @Test
+    void testPotencia() {
+        assertEquals(8.0, Calculadora.calcular(5, 2.0, 3.0), DELTA);
+        assertEquals(1.0, Calculadora.calcular(5, 9.0, 0.0), DELTA);
+        assertEquals(0.25, Calculadora.calcular(5, 2.0, -2.0), DELTA);
+    }
     
 }
