@@ -21,3 +21,12 @@ public class CalculadoraTest {
     }
 
 }
+
+// 2. Restar
+    @Test
+    void testRestar() {
+        assertEquals(6.0, Calculadora.calcular(2, 10.0, 4.0), DELTA);
+        assertEquals(-6.0, Calculadora.calcular(2, 4.0, 10.0), DELTA);
+        assertEquals(2.0, Calculadora.calcular(2, -3.0, -5.0), DELTA);
+    }
+    
