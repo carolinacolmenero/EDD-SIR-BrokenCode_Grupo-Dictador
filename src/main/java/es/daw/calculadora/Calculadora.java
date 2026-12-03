@@ -121,45 +121,113 @@ public class Calculadora {
         double resultado = DEFAULT_VALUE;
 
         if (opcion == OPCION_SUMAR) {
-            resultado = primero + segundo;
+            resultado = sumar(primero, segundo);
         } else if (opcion == OPCION_RESTAR) {
-            resultado = primero - segundo;
+            resultado = restar(primero, segundo);
         } else if (opcion == OPCION_MULTIPLICAR) {
-            resultado = primero * segundo;
+            resultado = multiplicar(primero, segundo);
         } else if (opcion == OPCION_DIVIDIR) {
-            // Evita división entre cero
-            if (segundo == 0) {
-                resultado = DEFAULT_VALUE;
-            } else {
-                resultado = primero / segundo;
-            }
+            resultado = dividir(primero, segundo);
         } else if (opcion == OPCION_POTENCIA) {
-            resultado = Math.pow(primero, segundo);
+            resultado = potencia(primero, segundo);
         } else if (opcion == OPCION_RAIZ) {
-            // Pasa números negativos a positivo para poder calcular la raíz
-            if (primero < 0) {
-                resultado = Math.sqrt(primero * -1);
-            } else {
-                resultado = Math.sqrt(primero);
-            }
+            resultado = raizCuadrada(primero);
         } else if (opcion == OPCION_SENO) {
-            resultado = Math.sin(Math.toRadians(primero));
+            resultado = seno(primero);
         } else if (opcion == OPCION_COSENO) {
-            resultado = Math.cos(Math.toRadians(primero));
+            resultado = coseno(primero);
         } else if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
-            resultado = (primero - 32) / 1.8;
+            resultado = fahrenheitACelsius(primero);
         } else if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
-            resultado = primero * 1.8 + 32;
+            resultado = celsiusAFahrenheit(primero);
         } else if (opcion == OPCION_MILLAS_A_KM) {
-            resultado = primero * 1.60934;
+            resultado = millasAKilometros(primero);
         } else if (opcion == OPCION_KM_A_MILLAS) {
-            resultado = primero / 1.60934;
+            resultado = kilometrosAMillas(primero);
         } else if (opcion == OPCION_KG_A_LIBRAS) {
-            resultado = primero * 2.20462;
+            resultado = kilogramosALibras(primero);
         } else if (opcion == OPCION_LIBRAS_A_KG) {
-            resultado = primero / 2.20462;
+            resultado = librasAKilogramos(primero);
         }
 
         return resultado;
+    }
+
+    // Suma dos números
+    public static double sumar(double primero, double segundo) {
+        return primero + segundo;
+    }
+
+    // Resta el segundo número al primero
+    public static double restar(double primero, double segundo) {
+        return primero - segundo;
+    }
+
+    // Multiplica dos números
+    public static double multiplicar(double primero, double segundo) {
+        return primero * segundo;
+    }
+
+    // Divide el primer número entre el segundo
+    public static double dividir(double primero, double segundo) {
+        // Evita división entre cero
+        if (segundo == 0) {
+            return DEFAULT_VALUE;
+        }
+        return primero / segundo;
+    }
+
+    // Eleva el primer número al segundo
+    public static double potencia(double base, double exponente) {
+        return Math.pow(base, exponente);
+    }
+
+    // Raíz cuadrada de un número
+    public static double raizCuadrada(double numero) {
+        // Pasa números negativos a positivo para poder calcular la raíz
+        if (numero < 0) {
+            return Math.sqrt(numero * -1);
+        }
+        return Math.sqrt(numero);
+    }
+
+    // Seno de un ángulo en grados
+    public static double seno(double grados) {
+        return Math.sin(Math.toRadians(grados));
+    }
+
+    // Coseno de un ángulo en grados
+    public static double coseno(double grados) {
+        return Math.cos(Math.toRadians(grados));
+    }
+
+    // Convierte grados Celsius a Fahrenheit
+    public static double celsiusAFahrenheit(double celsius) {
+        return celsius * 1.8 + 32;
+    }
+
+    // Convierte grados Fahrenheit a Celsius
+    public static double fahrenheitACelsius(double fahrenheit) {
+        return (fahrenheit - 32) / 1.8;
+    }
+
+    // Convierte kilómetros a millas
+    public static double kilometrosAMillas(double kilometros) {
+        return kilometros / 1.60934;
+    }
+
+    // Convierte millas a kilómetros
+    public static double millasAKilometros(double millas) {
+        return millas * 1.60934;
+    }
+
+    // Convierte kilogramos a libras
+    public static double kilogramosALibras(double kilogramos) {
+        return kilogramos * 2.20462;
+    }
+
+    // Convierte libras a kilogramos
+    public static double librasAKilogramos(double libras) {
+        return libras / 2.20462;
     }
 }
