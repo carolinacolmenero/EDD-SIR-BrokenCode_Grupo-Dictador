@@ -5,8 +5,6 @@ import java.util.Scanner;
 
 // Calculadora por consola
 public class Calculadora {
-    
-    private static final int DEFAULT_VALUE = 0;
 
     private static final int OPCION_SUMAR = 1;
     private static final int OPCION_RESTAR = 2;
@@ -29,54 +27,46 @@ public class Calculadora {
             "Kilometros a millas", "Millas a kilometros", "Kilogramos a libras", "Libras a kilogramos", "Salir" };
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        int opcion = DEFAULT_VALUE;
+        try (Scanner teclado = new Scanner(System.in)) {
+            while (true) {
+                mostrarMenu();
+                try {
+                    System.out.print("Elige una opcion: ");
+                    int opcion = teclado.nextInt();
 
-        // Repite el menú hasta elegir salir
-        do {
-            System.out.print(textoMenu());
+                    if (opcion == OPCION_SALIR) {
+                        System.out.println("Gracias por usar la calculadora");
+                        return;
+                    }
 
-            try {
-                System.out.print("Elige una opcion: ");
-                opcion = teclado.nextInt();
-
-                switch (opcion) {
-                    // Pide dos números
-                    case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA ->
-                        System.out.println(operarConDosNumeros(opcion, teclado));
-                    // Pide un solo número
-                    case OPCION_RAIZ, OPCION_SENO, OPCION_COSENO,
-                            OPCION_CELSIUS_A_FAHRENHEIT, OPCION_FAHRENHEIT_A_CELSIUS,
-                            OPCION_KM_A_MILLAS, OPCION_MILLAS_A_KM,
-                            OPCION_KG_A_LIBRAS, OPCION_LIBRAS_A_KG ->
-                        System.out.println(operarConUnNumero(opcion, teclado));
-                    case OPCION_SALIR -> System.out.println("Gracias por usar la calculadora");
-                    default -> System.out.println("Opcion no valida. Prueba otra vez.");
+                    switch (opcion) {
+                        case OPCION_SUMAR, OPCION_RESTAR, OPCION_MULTIPLICAR, OPCION_DIVIDIR, OPCION_POTENCIA ->
+                            System.out.println(operarConDosNumeros(opcion, teclado));
+                        case OPCION_RAIZ, OPCION_SENO, OPCION_COSENO,
+                                OPCION_CELSIUS_A_FAHRENHEIT, OPCION_FAHRENHEIT_A_CELSIUS,
+                                OPCION_KM_A_MILLAS, OPCION_MILLAS_A_KM,
+                                OPCION_KG_A_LIBRAS, OPCION_LIBRAS_A_KG ->
+                            System.out.println(operarConUnNumero(opcion, teclado));
+                        default -> System.out.println("Opcion no valida. Prueba otra vez.");
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Error: debes escribir un numero valido (usa coma o punto segun tu configuracion).");
+                    teclado.nextLine();
                 }
-            // Evita que falle el programa si se introduce texto en vez de un número
-            } catch (InputMismatchException e) {
-                System.out.println("Error: debes escribir un numero valido (usa coma o punto segun tu configuracion).");
-                teclado.nextLine();
-                opcion = DEFAULT_VALUE;
             }
-        } while (opcion != OPCION_SALIR);
-
-        teclado.close();
+        }
     }
 
-    // Devuelve el texto del menú con todas las opciones numeradas
-    public static String textoMenu() {
-        StringBuilder menu = new StringBuilder();
-        menu.append(System.lineSeparator());
-        menu.append("======================================").append(System.lineSeparator());
-        menu.append("       CALCULADORA SUPER TOTAL").append(System.lineSeparator());
-        menu.append("======================================").append(System.lineSeparator());
+    // Muestra el menú con todas las opciones numeradas
+    public static void mostrarMenu() {
+        System.out.println();
+        System.out.println("======================================");
+        System.out.println("       CALCULADORA SUPER TOTAL");
+        System.out.println("======================================");
 
         for (int i = 0; i < NOMBRE_OPCION.length; i++) {
-            menu.append(i + 1).append(". ").append(NOMBRE_OPCION[i]).append(System.lineSeparator());
+            System.out.println((i + 1) + ". " + NOMBRE_OPCION[i]);
         }
-
-        return menu.toString();
     }
 
     // Muestra un mensaje y lee un número por teclado
@@ -96,7 +86,7 @@ public class Calculadora {
     // Pide un número, hace la operación y devuelve el mensaje con el resultado
     public static String operarConUnNumero(int opcion, Scanner teclado) {
         double primero = leerNumero(teclado, "Escribe el valor: ");
-        double resultado = calcular(opcion, primero, DEFAULT_VALUE);
+        double resultado = calcular(opcion, primero, 0);
         return mensajeResultado(opcion, primero, resultado);
     }
 
@@ -118,39 +108,23 @@ public class Calculadora {
 
     // Calcula el resultado según la opción
     public static double calcular(int opcion, double primero, double segundo) {
-        double resultado = DEFAULT_VALUE;
-
-        if (opcion == OPCION_SUMAR) {
-            resultado = sumar(primero, segundo);
-        } else if (opcion == OPCION_RESTAR) {
-            resultado = restar(primero, segundo);
-        } else if (opcion == OPCION_MULTIPLICAR) {
-            resultado = multiplicar(primero, segundo);
-        } else if (opcion == OPCION_DIVIDIR) {
-            resultado = dividir(primero, segundo);
-        } else if (opcion == OPCION_POTENCIA) {
-            resultado = potencia(primero, segundo);
-        } else if (opcion == OPCION_RAIZ) {
-            resultado = raizCuadrada(primero);
-        } else if (opcion == OPCION_SENO) {
-            resultado = seno(primero);
-        } else if (opcion == OPCION_COSENO) {
-            resultado = coseno(primero);
-        } else if (opcion == OPCION_FAHRENHEIT_A_CELSIUS) {
-            resultado = fahrenheitACelsius(primero);
-        } else if (opcion == OPCION_CELSIUS_A_FAHRENHEIT) {
-            resultado = celsiusAFahrenheit(primero);
-        } else if (opcion == OPCION_MILLAS_A_KM) {
-            resultado = millasAKilometros(primero);
-        } else if (opcion == OPCION_KM_A_MILLAS) {
-            resultado = kilometrosAMillas(primero);
-        } else if (opcion == OPCION_KG_A_LIBRAS) {
-            resultado = kilogramosALibras(primero);
-        } else if (opcion == OPCION_LIBRAS_A_KG) {
-            resultado = librasAKilogramos(primero);
-        }
-
-        return resultado;
+        return switch (opcion) {
+            case OPCION_SUMAR -> sumar(primero, segundo);
+            case OPCION_RESTAR -> restar(primero, segundo);
+            case OPCION_MULTIPLICAR -> multiplicar(primero, segundo);
+            case OPCION_DIVIDIR -> dividir(primero, segundo);
+            case OPCION_POTENCIA -> potencia(primero, segundo);
+            case OPCION_RAIZ -> raizCuadrada(primero);
+            case OPCION_SENO -> seno(primero);
+            case OPCION_COSENO -> coseno(primero);
+            case OPCION_CELSIUS_A_FAHRENHEIT -> celsiusAFahrenheit(primero);
+            case OPCION_FAHRENHEIT_A_CELSIUS -> fahrenheitACelsius(primero);
+            case OPCION_KM_A_MILLAS -> kilometrosAMillas(primero);
+            case OPCION_MILLAS_A_KM -> millasAKilometros(primero);
+            case OPCION_KG_A_LIBRAS -> kilogramosALibras(primero);
+            case OPCION_LIBRAS_A_KG -> librasAKilogramos(primero);
+            default -> 0;
+        };
     }
 
     // Suma dos números
@@ -172,7 +146,7 @@ public class Calculadora {
     public static double dividir(double primero, double segundo) {
         // Evita división entre cero
         if (segundo == 0) {
-            return DEFAULT_VALUE;
+            return 0;
         }
         return primero / segundo;
     }
@@ -184,11 +158,7 @@ public class Calculadora {
 
     // Raíz cuadrada de un número
     public static double raizCuadrada(double numero) {
-        // Pasa números negativos a positivo para poder calcular la raíz
-        if (numero < 0) {
-            return Math.sqrt(numero * -1);
-        }
-        return Math.sqrt(numero);
+        return Math.sqrt(Math.abs(numero));
     }
 
     // Seno de un ángulo en grados
