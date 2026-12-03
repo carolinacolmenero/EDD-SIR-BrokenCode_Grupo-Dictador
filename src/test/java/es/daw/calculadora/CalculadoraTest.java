@@ -41,6 +41,7 @@ class CalculadoraTest {
     @Test
     void raizCuadrada() {
         assertEquals(3, Calculadora.calcular(6, 9, 0), DELTA);
+        assertEquals(3, Calculadora.calcular(6, -9, 0), DELTA);
     }
 
     @Test
