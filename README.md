@@ -45,7 +45,7 @@ mvn test
 mvn package
 
 # Iniciar la calculadora
-java -jar target/calculadora-terminal-1.0-SNAPSHOT.jar
+java -jar target/calculadora-terminal-1.0.0.jar
 ```
 
 
