@@ -121,14 +121,86 @@ Instalamos **Extension Pack for Java** desde el apartado de extensiones de VS Co
 
 ![Extension Pack for Java y opción de actualización automática](imgs/scodeExtensionPackJava.png)
 
-***Preparación de una tarea habitual**
+**Preparación de una tarea habitual**
 
 Creamos un archivo Java desde VS Code para disponer de un programa inicial. También dejamos preparada la ejecución desde el entorno, para poder compilar y ejecutar el programa sin tener que escribir los comandos manualmente cada vez.
 
-![Creación de un archivo desde Visual Studio Code](imgs/3.3_creacionArchivo.png)
+![Creación de un archivo desde Visual Studio Code](imgs/creacionArchivo.png)
 
 **Prueba de compilación y ejecución**
 
 Antes de modificar el proyecto, comprobamos que el programa inicial se compila y se ejecuta correctamente desde VS Code. La salida `Hola Mundo` en el terminal confirma que el entorno Java y la tarea de ejecución funcionan.
 
-![Configuración de compilación y ejecución, y resultado Hola Mundo](imgs/3.3-3.4_confTarea_compilacionEjecucion.png)
+![Configuración de compilación y ejecución, y resultado Hola Mundo](imgs/confTarea_compilacionEjecucion.png)
+
+### 4. Analizar, corregir y probar la aplicación
+
+En este apartado trabajamos sobre la calculadora siguiendo los pasos del enunciado: leímos el código, anotamos los problemas, preparamos pruebas para reproducirlos y usamos esas comprobaciones para corregir y revisar los cambios.
+
+#### Lectura del código y registro inicial de incidencias
+
+Antes de cambiar nada, leímos el código para entender cómo estaba organizada la calculadora. Nos fijamos especialmente en:
+
+- Cómo se muestra el menú y se selecciona una operación.
+- Cómo se leen los datos que introduce el usuario.
+- Qué función realiza cada cálculo y cómo se presentan los resultados.
+
+Mientras revisábamos el programa, fuimos anotando los problemas encontrados. Así dejamos constancia de lo que ocurría antes de aplicar las correcciones. El detalle está en el documento separado de [incidencias.md](./incidencias.md).
+
+#### Casos de prueba para reproducir los problemas
+
+Definimos casos sencillos para reproducir los problemas y comparar el resultado obtenido con el esperado. Entre otras cosas, comprobamos:
+
+- La conversión de 212 grados Fahrenheit a 100 grados Celsius.
+- La respuesta al dividir entre cero, que en esta calculadora es 0.
+- La raíz de -9, que devuelve 3 según el comportamiento implementado.
+- La respuesta ante una opción inexistente y ante texto introducido en el menú.
+- Las operaciones aritméticas y las conversiones habituales.
+
+Volvimos a ejecutar estos casos después de los cambios para comprobar que las correcciones funcionaban.
+
+#### Depuración con puntos de interrupción y seguimiento
+
+Usamos las herramientas de depuración de Visual Studio Code para observar la ejecución del programa:
+
+- Colocamos puntos de interrupción en las partes relacionadas con los cálculos.
+- Seguimos los valores de entrada hasta el resultado.
+- Revisamos qué ocurría con el divisor igual a cero y con una entrada no numérica.
+
+Con ese seguimiento localizamos el error de la conversión de Fahrenheit a Celsius: había que restar 32 antes de dividir entre 1,8.
+
+#### Corrección de incidencias y refactorización acotada
+
+Corregimos las incidencias y simplificamos partes concretas del código, procurando mantener los resultados esperados. Los cambios principales fueron:
+
+- Corregimos el orden de las operaciones en la conversión de Fahrenheit a Celsius.
+- Conservamos el control para la división entre cero.
+- Reunimos los nombres de las opciones del menú para mostrarlos de forma más sencilla y usamos constantes descriptivas.
+- Separamos algunas tareas auxiliares y mantuvimos una función para cada cálculo.
+
+Con estos cambios buscamos que el código fuera más fácil de leer y mantener sin alterar el propósito de las operaciones.
+
+#### Pruebas unitarias y ejecución automática en lote
+
+Añadimos y organizamos pruebas unitarias con JUnit para comprobar el código trabajado. Las pruebas incluyen:
+
+- Operaciones aritméticas, potencias, raíces, seno y coseno.
+- Conversiones de temperatura, distancia y peso.
+- Opciones no válidas y mensajes de resultado.
+- La entrada y la salida por consola, incluida la introducción de texto en el menú.
+
+Ejecutamos todas las pruebas juntas desde el entorno de desarrollo. En la ejecución final pasaron las 10 pruebas y se alcanzó un 100 % de cobertura de instrucciones, ramas y declaraciones.
+
+#### Documentación de problemas y correcciones
+
+Para que quedara claro el trabajo realizado, documentamos por separado:
+
+- Los problemas que encontramos y cómo los reproducimos.
+- Las correcciones y los cambios aplicados.
+- Las dificultades que surgieron al integrar los cambios y al ejecutar y medir la cobertura de las pruebas.
+
+Reunimos ese historial en [incidencias.md](./incidencias.md), separado de la explicación general del trabajo.
+
+### Control de archivos generados
+
+Para evitar que los resultados de compilación se mezclen con el código fuente, se configuró `.gitignore` para excluir la carpeta `target/` y los archivos generados de Java, como `.class` y `.jar`. Si alguno de esos archivos ya estaba versionado, es necesario dejar de seguirlo en Git por separado, ya que las reglas de `.gitignore` no lo eliminan automáticamente.
