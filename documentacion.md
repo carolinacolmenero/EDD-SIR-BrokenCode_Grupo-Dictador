@@ -85,12 +85,7 @@ Los sistemas de archivos organizan cómo se guardan los datos. **ext4** es habit
 
   ![Clonación completa de la máquina virtual como copia de seguridad](imgs/clonacionVmCopiaSeguridad.png)
 
-  > **INCIDENCIA 01 — Alcance insuficiente en la copia de seguridad inicial**
-  > - **Problema detectado:** En una primera prueba se realizó una copia manual mediante `cp -r ~/Documentos/Proyecto ~/CopiasSeguridad/` sobre un directorio concreto y se comprobó su restauración borrando y recuperando `prueba.txt` con `tree`. Sin embargo, este método solo protegía una carpeta puntual sin compresión, sin marcas de tiempo y dejando desprotegidas las configuraciones del sistema, las herramientas instaladas y el entorno de desarrollo completo.
-  > - **Resolución aplicada:** Se amplió la estrategia de protección en dos niveles: por un lado, realizando una **clonación completa de la máquina virtual** en VirtualBox para salvaguardar todo el entorno listo para arrancar; y por otro, automatizando copias comprimidas en formato `.tar.gz` mediante `tar` y `cron` para los archivos de trabajo diarios.
-
-  ![Primera prueba de copia manual con cp -r](imgs/copiaManualInicial.png)
-  ![Comprobación de restauración en la prueba inicial con cp](imgs/restauracionManualInicial.png)
+  La limitación de la copia manual inicial y la solución aplicada están registradas en la [incidencia 1](./incidencias.md#1-la-primera-copia-de-seguridad-se-quedaba-corta).
 
 - **Evaluación de utilidad y automatización de tareas:** Para la gestión y respaldo de información en Linux se evaluó **`tar`** (junto con compresión gzip, `-czf`), una utilidad estándar de línea de comandos muy práctica para empaquetar y comprimir directorios completos en un único archivo (`.tar.gz`) de forma rápida y reproducible, ideal para copias locales o scripts.
 
@@ -99,12 +94,7 @@ Se creó y depuró el script `backup.sh` con `nano` para automatizar el respaldo
 ![Selección de editor al ejecutar crontab -e](imgs/seleccionEditorCrontab.png)
   ![Instalación de la tarea programada en crontab](imgs/crontabInstalado.png)
 
-> **INCIDENCIA 02 — Error de sintaxis en el script de automatización (`backup.sh`)**
-  > - **Problema detectado:** Al redactar inicialmente el script `backup.sh`, se introdujeron por error caracteres comodín (`*`) en lugar del guion de opciones y de los espacios en la ruta de destino (`tar *czf /*ome/$USER/backup_home.tar.gz*/home/$USER/Documentos`), lo que provocaba un fallo de sintaxis al ejecutar `tar` e impedía generar el archivo comprimido.
-  > - **Resolución aplicada:** Se revisó el archivo con `nano`, se corrigieron las opciones a `-czf` y las rutas absolutas (`/home/$USER/backup_home.tar.gz` y `/home/$USER/Documentos`), y se añadió una línea de confirmación (`echo "Copia de seguridad realizada"`) para verificar su correcta ejecución.
-
-  ![Incidencia de sintaxis en el script backup.sh](imgs/scriptBackupErrorSintaxis.png)
-  ![Script backup.sh corregido con tar](imgs/scriptBackupCorregido.png)
+El error inicial del script y su corrección están descritos en la [incidencia 2](./incidencias.md#2-un-error-al-escribir-backupsh).
 
 ### 3. Preparar el entorno Java
 
@@ -167,7 +157,7 @@ Usamos las herramientas de depuración de Visual Studio Code para observar la ej
 - Seguimos los valores de entrada hasta el resultado.
 - Revisamos qué ocurría con el divisor igual a cero y con una entrada no numérica.
 
-Con ese seguimiento localizamos el error de la conversión de Fahrenheit a Celsius: había que restar 32 antes de dividir entre 1,8.
+Con ese seguimiento localizamos el error de la conversión de Fahrenheit a Celsius: había que restar 32 antes de dividir entre 1,8. Está descrito en la [incidencia 3](./incidencias.md#3-la-conversion-de-fahrenheit-a-celsius-daba-un-resultado-incorrecto).
 
 #### Corrección de incidencias y refactorización acotada
 
@@ -191,6 +181,8 @@ Añadimos y organizamos pruebas unitarias con JUnit para comprobar el código tr
 
 Ejecutamos todas las pruebas juntas desde el entorno de desarrollo. En la ejecución final pasaron las 10 pruebas y se alcanzó un 100 % de cobertura de instrucciones, ramas y declaraciones.
 
+La primera medición quedó por debajo de la cobertura mínima exigida; el problema y la forma de resolverlo se recogen en la [incidencia 4](./incidencias.md#4-la-primera-vez-no-alcanzamos-la-cobertura-minima).
+
 #### Documentación de problemas y correcciones
 
 Para que quedara claro el trabajo realizado, documentamos por separado:
@@ -203,4 +195,6 @@ Reunimos ese historial en [incidencias.md](./incidencias.md), separado de la exp
 
 ### Control de archivos generados
 
-Para evitar que los resultados de compilación se mezclen con el código fuente, se configuró `.gitignore` para excluir la carpeta `target/` y los archivos generados de Java, como `.class` y `.jar`. Si alguno de esos archivos ya estaba versionado, es necesario dejar de seguirlo en Git por separado, ya que las reglas de `.gitignore` no lo eliminan automáticamente.
+Para que los resultados de compilación no se mezclen con el código fuente, `.gitignore` excluye `target/` y los archivos generados de Java, como `.class` y `.jar`. Al revisar el repositorio vimos que `target/classes/es/daw/calculadora/Calculadora.class` ya estaba versionado: añadirlo a `.gitignore` no bastaba para que Git dejara de seguirlo.
+
+Por eso preparamos su eliminación del seguimiento con `git rm --cached target/classes/es/daw/calculadora/Calculadora.class`. Esto conserva el archivo en el ordenador, pero, al confirmar el cambio, Git dejará de guardarlo en el repositorio. Es un archivo compilado que Maven puede volver a generar desde `Calculadora.java`; mantenerlo versionado puede dejar una copia desactualizada y producir cambios innecesarios.

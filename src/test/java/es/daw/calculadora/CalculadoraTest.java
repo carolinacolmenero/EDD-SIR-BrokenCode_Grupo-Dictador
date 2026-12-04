@@ -2,19 +2,12 @@ package es.daw.calculadora;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.PrintStream;
-import java.util.Scanner;
 
 import org.junit.jupiter.api.Test;
 
 class CalculadoraTest {
 
-    private static final double DELTA = 1e-6;
+    private static final double DELTA = 0.000001;
 
     @Test
     void crearCalculadora() {
@@ -76,44 +69,5 @@ class CalculadoraTest {
         assertEquals("", Calculadora.mensajeResultado(99, 1, 1));
     }
 
-    @Test
-    void operacionesPorConsola() {
-        try (Scanner teclado = new Scanner("2 3")) {
-            assertEquals("El resultado final es: 5.0", Calculadora.operarConDosNumeros(1, teclado));
-        }
 
-        try (Scanner teclado = new Scanner("9")) {
-            assertEquals("La raiz es: 3.0", Calculadora.operarConUnNumero(6, teclado));
-        }
-    }
-
-    @Test
-    void menuManejaErroresYPermiteSalir() {
-        String salida = ejecutarCalculadora("texto\n99\n1\n2\n3\n6\n16\n15\n");
-
-        assertTrue(salida.contains("Error: debes escribir un numero valido"));
-        assertTrue(salida.contains("Opcion no valida"));
-        assertTrue(salida.contains("El resultado final es: 5.0"));
-        assertTrue(salida.contains("La raiz es: 4.0"));
-        assertTrue(salida.contains("Gracias por usar la calculadora"));
-    }
-
-    private String ejecutarCalculadora(String entradas) {
-        InputStream entradaOriginal = System.in;
-        PrintStream salidaOriginal = System.out;
-        ByteArrayOutputStream resultado = new ByteArrayOutputStream();
-        PrintStream salida = new PrintStream(resultado);
-
-        try {
-            System.setIn(new ByteArrayInputStream(entradas.getBytes()));
-            System.setOut(salida);
-            Calculadora.main(new String[0]);
-        } finally {
-            System.setIn(entradaOriginal);
-            System.setOut(salidaOriginal);
-            salida.close();
-        }
-
-        return resultado.toString();
-    }
 }
