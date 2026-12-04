@@ -63,7 +63,7 @@ La clase y sus métodos públicos incluyen comentarios JavaDoc. Para generar la 
 mvn javadoc:javadoc
 ```
 
-Los archivos se generan en `target/site/apidocs/`, una carpeta ignorada por Git. Además, el flujo de GitHub Actions de [javadoc.yml](.github/workflows/javadoc.yml) vuelve a generarlos cuando se actualiza `main` y los adjunta a esa ejecución como artefacto descargable durante 30 días.
+Los archivos se generan en `target/reports/apidocs/`, una carpeta ignorada por Git. Además, el flujo de GitHub Actions de [javadoc.yml](.github/workflows/javadoc.yml) vuelve a generarlos cuando se actualiza `main` y los adjunta a esa ejecución como artefacto descargable durante 30 días.
 
 ## Estructura del proyecto
 
